@@ -1,0 +1,42 @@
+{
+    "manifests": {
+        "2lenet/entity-file-bundle": {
+            "manifest": {
+                "bundles": {
+                    "Lle\\EntityFileBundle\\LleEntityFileBundle": [
+                        "all"
+                    ]
+                },
+                "copy-from-recipe": {
+                    "config/": "%CONFIG_DIR%/"
+                },
+                "post-install-output": [
+                    "  * EntityFileBundle install:",
+                    "    1. Declare your configurations in config/packages/lle_entity_file.yaml (one per entity and file system).",
+                    "    2. Generate and run a migration: the bundle adds the lle_entity_file table.",
+                    "    3. By default only ROLE_USER can read, upload and delete the files; change it with the role, role_write and role_delete keys of a configuration.",
+                    "    4. By default every file type is accepted but executables and scripts; accept only some types with included_mime_types, or change the refused ones with excluded_mime_types (not both)."
+                ]
+            },
+            "files": {
+                "config/packages/lle_entity_file.yaml": {
+                    "contents": [
+                        "lle_entity_file:",
+                        "    configurations:",
+                        ""
+                    ],
+                    "executable": false
+                },
+                "config/routes/lle_entity_file.yaml": {
+                    "contents": [
+                        "lle_entity_file:",
+                        "    resource: '@LleEntityFileBundle/Resources/config/routes.yaml'",
+                        ""
+                    ],
+                    "executable": false
+                }
+            },
+            "ref": "6fd94dee2ad6114149bcf6656715cd1624ee705e"
+        }
+    }
+}
